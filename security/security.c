@@ -634,12 +634,6 @@ static void __init lsm_early_task(struct task_struct *task)
  *	This is a hook that returns a value.
  */
 
-/*
- * security_integrity_current() is added, 
- * which has a dependency of CONFIG_RKP_KDP.
- * security_integrity_current is added to check integrity of credential context.
- * if CONFIG_RKP_KDP is disabled, it will always return 0.
- */
 #define call_void_hook(FUNC, ...)				\
 	do {							\
 		struct security_hook_list *P;			\
