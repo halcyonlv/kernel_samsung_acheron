@@ -2209,10 +2209,10 @@ static void binder_free_transaction(struct binder_transaction *t)
 		binder_inner_proc_unlock(target_proc);
 		binder_proc_dec_tmpref(target_proc);
 	} else {
-	/*
-	 * If the transaction has no target_proc, then
+		/*
+		 * If the transaction has no target_proc, then
 		 * t->buffer->transaction * has already been cleared.
-	 */
+		 */
 		spin_unlock(&t->lock);
 	}
 	kfree(t);
